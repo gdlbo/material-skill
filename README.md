@@ -4,9 +4,36 @@ An agent skill for designing, implementing, and reviewing Material 3 and Materia
 
 The skill combines official Material guidance with practical constraints for production UI: semantic tokens, correct component roles, adaptive layouts, accessibility, edge-to-edge Android behavior, restrained elevation, and selective expression. It explicitly rejects card, outline, shadow, gradient, and container noise that does not communicate hierarchy or interaction.
 
+## Install with npm
+
+Install directly from the `gdlbo/material-skill` GitHub repository with the npm-distributed [Skills CLI](https://github.com/vercel-labs/skills):
+
+```shell
+npx skills add gdlbo/material-skill
+```
+
+To install `material-design-3` globally for Codex without interactive prompts:
+
+```shell
+npx skills add gdlbo/material-skill --skill material-design-3 --agent codex --global --yes
+```
+
+Alternatively, install the CLI globally first:
+
+```shell
+npm install --global skills
+skills add gdlbo/material-skill --skill material-design-3 --agent codex --global --yes
+```
+
+Update the globally installed skill from its recorded source:
+
+```shell
+npx skills update material-design-3 --global --yes
+```
+
 ## Use
 
-Install this repository as an agent skill, then invoke:
+Invoke the installed skill with:
 
 ```text
 $material-design-3
