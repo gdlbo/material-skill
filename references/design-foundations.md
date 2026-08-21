@@ -85,6 +85,20 @@ Choose roles by semantic level, not by the size that happens to fit. Keep the hi
 
 Shape is a hierarchy tool. It can distinguish component families, signal selection or press, connect grouped controls, and support brand character.
 
+### Containment budget
+
+Material guidance distinguishes implicit containment through alignment, whitespace, and typography from explicit containment through visible surfaces, cards, or dividers. Prefer implicit containment until a visible boundary communicates distinct ownership, interaction, selection, state, or scrolling behavior.
+
+Use this skill-specific `1:3` heuristic to prevent container-heavy layouts:
+
+- Inside a parent container or surface, use no more than one nested authored explicit container for every three meaningful content units carried by that parent. A meaningful content unit is user-relevant information, a control, or a coherent item; decorative marks and spacing do not count.
+- Count a wrapper only when it adds a visible or behavioral boundary: a surface-role change, shape, outline, elevation, clipping, independent interaction, or independent scrolling. Do not count layout-only `Row`, `Column`, grid, flex, or semantic/accessibility nodes, nor the internal anatomy of a standard component.
+- A child container must not repeat the same grouping, ownership, or emphasis already expressed by its parent. One boundary should carry one clear responsibility.
+- If a unit genuinely needs a distinct boundary but would exceed its parent's `1:3` budget, make it a sibling standalone container or surface rather than wrapping it inside the current one. The standalone surface begins a new grouping and is not counted as a nested wrapper of the former parent.
+- Keep authored explicit containment to at most two levels from the task-region surface to content. Standard component internals do not increase this depth.
+
+The ratio is a review budget, not an official Material token or a reason to split coherent content mechanically. When the content model requires an exception, document the distinct responsibility of every retained layer and remove any layer whose responsibility can be expressed by spacing, alignment, typography, or one divider.
+
 - Start with the theme shape scale and component defaults.
 - Use stronger shape contrast for a specific prominent element, not every surface.
 - Keep connected or grouped elements visually related.
@@ -99,6 +113,29 @@ Shape is a hierarchy tool. It can distinguish component families, signal selecti
 Material elevation communicates relative depth. It is not a generic polish effect.
 
 Use tonal elevation or a surface-container role for stationary hierarchy. Use shadow elevation when an element physically overlaps another surface and that overlap needs depth, such as a dialog, menu, or floating control.
+
+### Give each stroke one job
+
+- Component boundary: use the official outlined variant when a persistent perimeter helps identify the control or contained item.
+- Group separation: use one restrained divider between adjacent groups or items; do not draw a perimeter around the whole group as well.
+- State indication: use the component's focused, error, selected, pressed, and disabled tokens or state layer. Do not make one permanent border carry every state.
+- Focus indication: preserve the platform or component focus indicator. A decorative outline is not a focus replacement.
+- Decoration: omit the stroke unless it contributes meaning that spacing, alignment, typography, or a surface role cannot provide.
+
+### Use roles and component defaults
+
+- `outline` is the subtle Material color role for boundaries and adds contrast for accessibility. Use it when the boundary helps identify a component or meaningful state.
+- `outlineVariant` is a lower-emphasis utility role for decorative boundaries and subtle separation. Do not use it for the only visible boundary of a control or the only focus, error, or selection cue.
+- Prefer the installed version's component defaults, such as `CardDefaults.outlinedCardBorder()`, `ButtonDefaults.outlinedButtonBorder()`, and the `OutlinedTextFieldDefaults` container, colors, and thickness values, over a hard-coded stroke. Verify API availability first; defaults preserve that version's widths, colors, and enabled/disabled behavior.
+- Keep the border inside the component's stable geometry so focus, validation, selection, or thickness changes do not resize content or shift neighboring elements.
+- Do not combine an outline, contrasting container color, divider, and elevation to express the same boundary. Choose the smallest treatment that communicates the relationship.
+
+### Preserve meaningful contrast
+
+- On web, a boundary or state indicator required to identify a control must meet WCAG 2.2 AA non-text contrast of at least `3:1` against adjacent colors. A purely decorative border is exempt but must not become the only cue.
+- Keyboard focus must remain visible. For a strong author-supplied web focus indicator, use the WCAG 2.4.13 AAA reference target: an indicator area at least equivalent to a `2px` perimeter and a `3:1` change between focused and unfocused pixels.
+- Validate strokes against both adjoining surfaces in light, dark, dynamic/custom, and high-contrast modes. A token name alone does not prove rendered contrast.
+- Do not rely on border color alone for error, selection, or destructive meaning; pair it with content, iconography, text, or another perceptible state cue.
 
 - Flat page sections normally need neither outline nor shadow.
 - Lists normally need spacing, alignment, or a restrained divider rather than one outlined card per row.

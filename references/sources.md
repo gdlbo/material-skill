@@ -1,7 +1,5 @@
 # Official Sources and Library Status
 
-Last researched: 2026-08-20.
-
 Use official Material, Android Developers, AndroidX, Angular Material, and project repositories as primary sources. Version and maintenance facts can change; refresh the linked release/status page before dependency work.
 
 ## Material 3 Specification
@@ -17,8 +15,19 @@ Use official Material, Android Developers, AndroidX, Angular Material, and proje
 - [Layout overview](https://m3.material.io/foundations/layout/layout-overview/overview)
 - [Canonical layout examples](https://m3.material.io/foundations/layout/canonical-examples/overview)
 - [Component catalog](https://m3.material.io/components)
+- [Android Material components and containment](https://developer.android.com/design/ui/mobile/guides/components/material-overview)
+- [Compose cards](https://developer.android.com/develop/ui/compose/components/card)
+- [Compose Material 3 `ColorScheme` surface roles](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme)
+- [Compose Material 3 card border defaults](https://developer.android.com/reference/kotlin/androidx/compose/material3/CardDefaults)
+- [Compose Material 3 button border defaults](https://developer.android.com/reference/kotlin/androidx/compose/material3/ButtonDefaults)
+- [Compose Material 3 outlined text-field defaults](https://developer.android.com/reference/kotlin/androidx/compose/material3/OutlinedTextFieldDefaults)
+- [Compose Material 3 dividers](https://developer.android.com/develop/ui/compose/components/divider)
 
 The component catalog is the authority for component purpose, anatomy, variants, behavior, accessibility, and implementation availability by platform. Check the individual page rather than assuming platform parity.
+
+Android guidance recommends grouping related content with implicit containment such as whitespace, alignment, and typography, and using explicit containment such as cards or dividers when a visible boundary is useful. Material components use explicit containment for defined jobs, while a card represents one coherent subject and remains a smaller element within a larger layout. Surface-container color roles express component emphasis; they do not justify additional structural wrappers. Official guidance does not define a numeric container-to-content ratio or a universal nesting limit, so this skill's `1:3` budget and two-level limit are explicit production heuristics derived from those principles, not Material specification values.
+
+Material defines `outline` as a subtle boundary role that adds accessibility contrast and `outlineVariant` as a lower-emphasis utility role for decorative boundaries. Official Compose outlined components expose version-specific border APIs, colors, widths, and state behavior; use the installed version's defaults instead of treating arbitrary borders as layout decoration. Dividers are thin lines for grouping adjacent list or layout content, not general-purpose surface frames.
 
 ## Material 3 Expressive
 
@@ -44,7 +53,7 @@ The Material site currently describes Expressive through vibrant color, intuitiv
 - [Material Components Android repository](https://github.com/material-components/material-components-android)
 - [Material Components Android releases](https://github.com/material-components/material-components-android/releases)
 
-Status snapshot on 2026-08-20:
+Current status:
 
 - Compose Material 3 stable: `1.4.0`, released 2025-09-24.
 - Compose Material 3 alpha: `1.5.0-alpha26`, released 2026-08-12; it contains evolving Expressive APIs.
@@ -70,7 +79,7 @@ Do not encode these versions into an app without checking the current release pa
 - [Android layout basics](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-basics)
 - [Content structure](https://developer.android.com/design/ui/mobile/guides/layout-and-content/content-structure)
 
-Status snapshot on 2026-08-20:
+Current status:
 
 - Compose Material 3 Adaptive stable: `1.3.0`, released 2026-08-12.
 - Current width classes documented by Android: compact, medium, expanded, large, and extra-large.
@@ -111,7 +120,7 @@ Generated palettes and design kits are starting points. Review brand, semantic s
 - [Angular Material](https://material.angular.dev/)
 - [Angular Material theming](https://material.angular.dev/guide/theming)
 
-Status snapshot on 2026-08-20:
+Current status:
 
 - The `@material/web` repository identifies the project as maintenance mode pending new maintainers.
 - Latest release observed: `2.5.0`, released 2026-07-14.
@@ -123,11 +132,16 @@ Legacy `material-components-web` and `material-components-web-react` repositorie
 ## General Web Accessibility
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [WCAG 2.2 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)
+- [WCAG 2.2 focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible)
+- [WCAG 2.2 focus appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance)
 - [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 - [Web focus guidance](https://web.dev/articles/style-focus)
 - [Reduced motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
 
 Use native HTML whenever it supplies the required semantics and behavior. ARIA supplements native semantics; it does not repair an inappropriate interaction model by itself.
+
+For border-related accessibility, WCAG 2.2 AA requires at least `3:1` contrast where a visual boundary or state cue is necessary to identify a control. Visible keyboard focus is required at AA. The `2px`-perimeter area and `3:1` focused-to-unfocused change are the stricter Focus Appearance criterion at AAA; use them as a robust author-supplied focus target without mislabeling them as an AA requirement.
 
 ## Source Policy
 

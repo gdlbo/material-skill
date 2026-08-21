@@ -115,6 +115,8 @@ Do not copy Android dp breakpoints blindly into CSS. Use content, input, and lay
 
 - Do not put the app in a giant floating rounded shell.
 - Do not surround every section or list row with a border.
+- Use outlined component variants for their intended emphasis, not as a generic section style. Do not add a second border around an already outlined control.
+- Use `outline` for meaningful component boundaries and `outlineVariant` only for nonessential separation; required control and state cues must reach `3:1` against adjacent colors.
 - Do not add a shadow to stationary content just to make it look designed.
 - Do not nest card-shaped panels.
 - Do not use glass, blur, gradient, glow, or hover lift as a default Material interpretation.
@@ -129,6 +131,7 @@ Do not copy Android dp breakpoints blindly into CSS. Use content, input, and lay
 - Preserve native browser behaviors for links, forms, selection, context menus, and text.
 - Provide visible hover and focus states without moving targets under the pointer.
 - Use `:focus-visible` where appropriate; never suppress focus without replacement.
+- Keep focus distinct from a persistent border. If authoring the indicator, use a stable outline or equivalent treatment with sufficient area and contrast rather than changing box dimensions.
 - Keep transitions state-driven and interruptible.
 - Use `prefers-reduced-motion` to remove or simplify nonessential movement.
 - Avoid animating layout dimensions for repeated dense interactions when a simpler effect communicates the state.

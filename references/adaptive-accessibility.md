@@ -104,6 +104,7 @@ On web, meet WCAG 2.2 target-size requirements and prefer comfortable targets fo
 - Keep focus inside modal dialogs/sheets on web and restore it to the trigger on close.
 - Support Tab/Shift+Tab, Enter/Space, Escape, arrows, and platform conventions for the chosen component.
 - Do not remove browser focus outlines without an equal or stronger replacement.
+- Do not confuse a component's persistent border with keyboard focus. Focus must produce a distinguishable change in every theme and supported contrast mode without shifting layout.
 - On Android large screens, support keyboard, mouse/trackpad, and stylus behavior relevant to the workflow.
 - Make tooltips available to pointer/keyboard users for unfamiliar icon-only actions.
 
@@ -120,6 +121,7 @@ On web, meet WCAG 2.2 target-size requirements and prefer comfortable targets fo
 
 - Validate actual rendered role pairs, not palette swatches in isolation.
 - Meet WCAG AA contrast for text and meaningful graphics unless a stricter product requirement applies.
+- On web, test any boundary required to identify a control or state at `3:1` against its adjacent colors; low-emphasis decorative borders do not need that contrast but cannot carry required meaning.
 - Give focus, selection, error, disabled, and pressed states more than one perceptible cue where needed.
 - Do not lower disabled opacity so far that required information disappears; disabled controls still need understandable context.
 - In dark mode, ensure surfaces remain distinguishable without bright boxes around everything.

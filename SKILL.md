@@ -52,7 +52,11 @@ Read only the references needed for the current target.
 
 - Do not wrap every section, row, metric, or control in an outlined card.
 - Do not nest cards or stack several decorative containers around the same content.
+- Do not repeat the same ownership, grouping, or emphasis with nested containers or surfaces. As a review heuristic, allow no more than one nested authored explicit container per three meaningful content units (`1:3`) inside a parent surface.
+- When a content unit needs its own boundary and the parent's `1:3` budget would be exceeded, promote it to a sibling standalone container or surface instead of nesting it. Keep authored explicit containment to at most two levels from the region surface to that unit; framework internals and layout-only nodes do not count.
 - Do not use outlines when spacing, a surface-role change, or one divider communicates the boundary.
+- Use an official outlined component and its default border tokens only when a persistent boundary is part of that component's role. Do not add a second outline around the component or its parent.
+- Use `outline` for boundaries needed to identify a component or state and `outlineVariant` only for lower-emphasis, nonessential separation. Never use a decorative low-contrast stroke as the sole focus, error, selection, or control-boundary cue.
 - Do not use shadows as decoration. Reserve shadow elevation for actual overlap, modal separation, or a floating element whose depth must be legible.
 - Prefer tonal elevation and surface-container roles for ordinary hierarchy.
 - Avoid gradients, glow, blur, glass effects, and ornamental borders unless the product or supplied reference explicitly requires them.
@@ -120,6 +124,8 @@ For a visible UI change, compilation alone is not visual proof.
 - On web, check keyboard navigation, visible focus, hover, reduced motion, zoom, and narrow/wide layouts.
 - Confirm 48dp Android touch targets and platform-appropriate web hit targets.
 - Confirm contrast and meaning without relying on color alone.
+- Confirm containers do not duplicate a boundary or exceed the `1:3` containment budget or two-level authored nesting limit.
+- Confirm meaningful borders and state or focus indicators remain distinguishable in every supported theme and state; a decorative stroke must not carry required meaning.
 - Confirm there are no clipped labels, overlapping controls, accidental nested scrolling regions, or layout jumps.
 
 Use screenshots or previews for visual comparison when the environment supports them. State clearly which device/browser scenarios were actually observed.
