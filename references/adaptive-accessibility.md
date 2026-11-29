@@ -24,7 +24,7 @@ Height classes:
 | Medium | 480dp to less than 900dp |
 | Expanded | 900dp or more |
 
-Most app structure can start from width, but compact height matters for landscape phones, tabletop posture, dialogs, sheets, media, and IME-visible states. With Material 3 Adaptive 1.3 or newer, use `currentWindowAdaptiveInfoV2()` to include Large and Extra-large width classes. The deprecated `currentWindowAdaptiveInfo()` defaults `supportLargeAndXLargeWidth` to `false`; if an older supported release requires that API, pass `supportLargeAndXLargeWidth = true`. Do not hand-read display metrics.
+Most app structure can start from width, but compact height matters for landscape phones, tabletop posture, dialogs, sheets, media, and IME-visible states. With Material 3 Adaptive 1.3 or newer, use `currentWindowAdaptiveInfoV2()` to include Large and Extra-large width classes. For Adaptive `1.2.x`, use `currentWindowAdaptiveInfo(supportLargeAndXLargeWidth = true)` if those classes are needed. The `1.0.x` and `1.1.x` helper is parameterless and doesn't expose these classes. Do not hand-read display metrics.
 
 Do not freeze these breakpoints into a custom device taxonomy. Let layouts remain fluid within each class.
 
@@ -68,10 +68,10 @@ Do not use a canonical layout merely because it is available. The content relati
 
 ## Foldables, Posture, and Resizing
 
-- Treat hinges and folds as occluding or separating features when reported by adaptive APIs.
-- Avoid placing text, controls, or a focal image across a hinge.
+- Use `FoldingFeature.isSeparating` to decide whether to lay out content in distinct regions. Use `occlusionType` and `bounds` to determine what area to keep clear; a separating fold need not obscure pixels.
+- Keep text, controls, and focal images clear of an occluding hinge.
 - Use tabletop posture only when the task benefits from separated control/content regions.
-- Do not lock orientation or aspect ratio as a layout shortcut.
+- Do not lock orientation or aspect ratio as a layout shortcut. On large screens (`sw >= 600dp`), Android 16 introduced enforcement for apps targeting API 36 with a temporary opt-out. The [opt-out is unavailable at target API 37](https://developer.android.com/about/versions/17/behavior-changes-17#large-screen-ignore-constraints); verify resize, rotation, and state continuity instead of relying on manifest restrictions.
 - Preserve user input, scroll position where meaningful, selection, and navigation during resize or posture change.
 - Support multi-window and desktop window resizing continuously, not only at startup.
 
@@ -79,7 +79,7 @@ Do not use a canonical layout merely because it is available. The content relati
 
 On Android, interactive elements need a touch target of at least 48dp by 48dp. The visible icon or glyph may be smaller, but neighboring expanded hit areas must not overlap ambiguously.
 
-On web, meet WCAG 2.2 target-size requirements and prefer comfortable targets for primary touch use. Material-sized controls are usually larger than the absolute WCAG minimum. Do not shrink supported component hit areas for density without validating the input context.
+On web, [WCAG 2.2 Target Size (Minimum), AA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) calls for `24 × 24` CSS pixels or an applicable exception (including sufficient spacing for undersized targets). This is not the Android Material `48dp` rule or a design target for primary touch actions. Keep touch controls comfortable and validate dense layouts with actual input.
 
 - Keep adequate spacing between adjacent destructive or opposite actions.
 - Do not attach click behavior to a visual container without correct role, focus, keyboard, and pressed semantics.
@@ -101,7 +101,7 @@ On web, meet WCAG 2.2 target-size requirements and prefer comfortable targets fo
 
 - Preserve a logical focus order that matches reading and visual order.
 - Make focus visible against every surface and state.
-- Keep focus inside modal dialogs/sheets on web and restore it to the trigger on close.
+- Keep keyboard focus inside modal dialogs/sheets on web; after close, restore it to the trigger or a logical successor. Check that sticky regions, overlays, and virtual keyboards do not obscure focused controls. Do not trap focus in non-modal panels.
 - Support Tab/Shift+Tab, Enter/Space, Escape, arrows, and platform conventions for the chosen component.
 - Do not remove browser focus outlines without an equal or stronger replacement.
 - Do not confuse a component's persistent border with keyboard focus. Focus must produce a distinguishable change in every theme and supported contrast mode without shifting layout.

@@ -48,26 +48,37 @@ The Material site currently describes Expressive through vibrant color, intuitiv
 - [Compose Material 3 release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3)
 - [Compose Material 3 API reference](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary)
 - [Compose Material 3 guide](https://developer.android.com/develop/ui/compose/designsystems/material3)
+- [Compose BOM mapping](https://developer.android.com/jetpack/compose/bom/bom-mapping) and [BOM `2026.11.01` POM](https://dl.google.com/dl/android/maven2/androidx/compose/compose-bom/2026.11.01/compose-bom-2026.11.01.pom)
+- [Compose UI release notes](https://developer.android.com/jetpack/androidx/releases/compose-ui) and [Compose Styles status](https://developer.android.com/develop/ui/compose/styles/styles-update)
+- [Android Studio and AGP API-level support](https://developer.android.com/studio/releases#api-level-support)
+- [Compose dropdowns](https://developer.android.com/develop/ui/compose/components/menu), [dialogs](https://developer.android.com/develop/ui/compose/components/dialog), [bottom sheets](https://developer.android.com/develop/ui/compose/components/bottom-sheets), [progress](https://developer.android.com/develop/ui/compose/components/progress), and [pull-to-refresh](https://developer.android.com/develop/ui/compose/components/pull-to-refresh)
 - [Material 2 to Material 3 migration](https://developer.android.com/develop/ui/compose/designsystems/material2-material3)
 - [Compose samples](https://github.com/android/compose-samples)
 - [Material Components Android repository](https://github.com/material-components/material-components-android)
 - [Material Components Android releases](https://github.com/material-components/material-components-android/releases)
 
-Current status:
+Status checked 2026-11-29:
 
-- Compose Material 3 stable: `1.4.0`, released 2025-09-24.
-- Compose Material 3 alpha: `1.5.0-alpha26`, released 2026-08-12; it contains evolving Expressive APIs.
-- Views-based Material Components for Android: maintenance mode; the repository directs new Material Android development toward Compose.
-- Latest MDC-Android repository release observed: `1.14.0`, released 2026-05-13.
-- MDC-Android 1.14 includes Expressive themes and component styles and raises the required `minSdkVersion` to 23.
+- Compose Material 3 `1.5.0` went stable on 2026-11-18. The stable artifact includes Expressive APIs, but opt-in is per symbol: `MaterialExpressiveTheme` is stable in `1.5.0`; `LoadingIndicator` still requires `ExperimentalMaterial3ExpressiveApi`. See the [published sources](https://dl.google.com/dl/android/maven2/androidx/compose/material3/material3/1.5.0/material3-1.5.0-sources.jar).
+- BOM `2026.11.01` maps to Material 3 `1.5.0`, Adaptive `1.3.0`, and Compose UI `1.13.0`. Compose UI release notes document a Kotlin 2.2 compiler floor. The Compose UI Android AAR declares `compileSdk` 37.1; the Material 3 Android AAR alone declares 37.0. Both declare AGP 9.1.0 as their metadata floor, but that is not the supported SDK toolchain: Android's API-level support table lists **AGP 9.3.1 for API 37.1** and 9.1.1 for 37.0. Check both the **resolved dependency graph** and the SDK support table before choosing a toolchain.
+- Compose Material 2 is deprecated. Compose Styles remains experimental in Compose `1.13` and is not required for Material 3 Expressive; prefer public theme and component APIs for production customization.
+- MDC-Android `1.14.0` was released on 2026-05-13; it includes Expressive themes/styles and raises `minSdk` to 23. It is in maintenance mode with no further feature releases planned.
 
-Do not encode these versions into an app without checking the current release page and project compatibility.
+Treat this as a dated snapshot, not a pin. Before upgrading, verify the exact API, resolved artifacts and toolchain for the consuming app.
+
+## Compose Multiplatform
+
+- [Compose Multiplatform releases and component mappings](https://github.com/JetBrains/compose-multiplatform/releases)
+- [Compatibility and versions](https://kotlinlang.org/docs/multiplatform/compose-compatibility-and-versioning.html)
+- [Platform-specific UI behavior](https://kotlinlang.org/docs/multiplatform/compose-platform-specifics.html) and [accessibility](https://kotlinlang.org/docs/multiplatform/compose-accessibility.html)
+
+As checked 2026-11-29, the [Compose Multiplatform `1.12.2` release mapping](https://github.com/JetBrains/compose-multiplatform/releases/tag/v1.12.2) lists JetBrains Material 3 `1.12.0-alpha03` based on AndroidX `1.5.0-alpha22`, and JetBrains Adaptive `1.3.0`. A stable Compose Multiplatform release does not imply its mapped Material 3 artifact is stable or matches AndroidX `1.5.0`.
 
 ## Android Adaptive and System UI
 
 - [Adaptive apps hub](https://developer.android.com/develop/adaptive-apps)
 - [Get started with adaptive apps](https://developer.android.com/develop/adaptive-apps/guides/get-started-with-adaptive-apps)
-- [Window size classes](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes)
+- [Window size classes](https://developer.android.com/develop/adaptive-apps/guides/use-window-size-classes) and [`FoldingFeature`](https://developer.android.com/reference/kotlin/androidx/window/layout/FoldingFeature)
 - [`currentWindowAdaptiveInfoV2`](https://developer.android.com/reference/kotlin/androidx/compose/material3/adaptive/currentWindowAdaptiveInfoV2.composable)
 - [Adaptive do's and don'ts](https://developer.android.com/develop/adaptive-apps/guides/adaptive-dos-and-donts)
 - [Canonical layouts](https://developer.android.com/develop/adaptive-apps/guides/canonical-layouts)
@@ -75,11 +86,11 @@ Do not encode these versions into an app without checking the current release pa
 - [Compose Material 3 Adaptive release notes](https://developer.android.com/jetpack/androidx/releases/compose-material3-adaptive)
 - [Edge-to-edge design](https://developer.android.com/design/ui/mobile/guides/layout-and-content/edge-to-edge)
 - [Android system bars](https://developer.android.com/design/ui/mobile/guides/foundations/system-bars)
-- [Android 16 target behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16)
+- [Android 16 target behavior changes](https://developer.android.com/about/versions/16/behavior-changes-16) and [Android 17 target behavior changes](https://developer.android.com/about/versions/17/behavior-changes-17)
 - [Android layout basics](https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-basics)
 - [Content structure](https://developer.android.com/design/ui/mobile/guides/layout-and-content/content-structure)
 
-Current status:
+Status checked 2026-11-29:
 
 - Compose Material 3 Adaptive stable: `1.3.0`, released 2026-08-12.
 - Current width classes documented by Android: compact, medium, expanded, large, and extra-large.
@@ -98,7 +109,9 @@ Android guidance requires at least a 48dp by 48dp target for touch interaction. 
 - [Wear Material 3 design language](https://developer.android.com/design/ui/wear/guides/get-started/design-language)
 - [Wear Compose Material 3 API](https://developer.android.com/reference/kotlin/androidx/wear/compose/material3/package-summary)
 - [Wear Compose release notes](https://developer.android.com/jetpack/androidx/releases/wear-compose)
-- [Glance Material 3](https://developer.android.com/reference/kotlin/androidx/glance/material3/package-summary)
+- [Glance Material 3](https://developer.android.com/reference/kotlin/androidx/glance/material3/package-summary) and [Glance release notes](https://developer.android.com/jetpack/androidx/releases/glance)
+
+As checked 2026-11-29, Wear Compose stable is `1.7.2` (2026-11-18) and Glance stable is `1.2.0` (2026-08-26). Each uses distinct artifacts and capabilities; do not infer phone/tablet parity.
 
 ## Color and Design Tools
 
@@ -120,12 +133,11 @@ Generated palettes and design kits are starting points. Review brand, semantic s
 - [Angular Material](https://material.angular.dev/)
 - [Angular Material theming](https://material.angular.dev/guide/theming)
 
-Current status:
+Status checked 2026-11-29:
 
-- The `@material/web` repository identifies the project as maintenance mode pending new maintainers.
-- Latest release observed: `2.5.0`, released 2026-07-14.
-- Material Web implements Material 3 web components but does not have Android feature parity.
-- Angular Material's current theming system is based on Material Design 3.
+- The `@material/web` repository is in maintenance mode pending new maintainers. Latest GitHub release observed: `2.5.0` (2026-07-15).
+- Material Web implements Material 3 web components. Do not assume it provides the Android Expressive catalog or APIs.
+- Angular Material's theming system is based on Material Design 3. [Angular Material `22.3.0`](https://github.com/angular/components/releases/tag/v22.3.0) was published 2026-11-18; match the Angular version and the project's migration plan.
 
 Legacy `material-components-web` and `material-components-web-react` repositories are archived and should not be selected for new work.
 
@@ -133,7 +145,7 @@ Legacy `material-components-web` and `material-components-web-react` repositorie
 
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 - [WCAG 2.2 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast)
-- [WCAG 2.2 focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible)
+- [WCAG 2.2 focus visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible) and [focus not obscured (minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
 - [WCAG 2.2 focus appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance)
 - [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/)
 - [Web focus guidance](https://web.dev/articles/style-focus)
@@ -141,7 +153,7 @@ Legacy `material-components-web` and `material-components-web-react` repositorie
 
 Use native HTML whenever it supplies the required semantics and behavior. ARIA supplements native semantics; it does not repair an inappropriate interaction model by itself.
 
-For border-related accessibility, WCAG 2.2 AA requires at least `3:1` contrast where a visual boundary or state cue is necessary to identify a control. Visible keyboard focus is required at AA. The `2px`-perimeter area and `3:1` focused-to-unfocused change are the stricter Focus Appearance criterion at AAA; use them as a robust author-supplied focus target without mislabeling them as an AA requirement.
+For border-related accessibility, WCAG 2.2 AA requires at least `3:1` contrast where a visual boundary or state cue is necessary to identify a control. Focus Visible (2.4.7) is Level A and therefore also required for AA conformance. Focus Not Obscured (Minimum, 2.4.11) is Level AA: author-created content must not entirely hide the focused component. The `2px`-perimeter area and `3:1` focused-to-unfocused change belong to Focus Appearance (2.4.13, Level AAA); use them as a robust author-supplied focus target, not as an AA requirement.
 
 ## Source Policy
 
@@ -153,4 +165,4 @@ When sources disagree:
 4. Use the library's official repository for maintenance status.
 5. Treat blog posts, demos, screenshots, community wrappers, and generated examples as secondary evidence.
 
-Record the release channel and access date when a decision depends on experimental or maintenance status.
+Record the release channel and access date when a decision depends on experimental or maintenance status. If the [Android CLI docs commands](https://developer.android.com/tools/agents/android-cli/commands/docs) are already available, use `android docs search` and `android docs fetch` with a returned `kb://` URL as an optional route to official Android docs. They do not replace the resolved library API, and the skill does not require the CLI.

@@ -24,7 +24,7 @@ An app may mix calm standard surfaces with a few expressive moments. Consistency
 
 ## Platform and Stability Gate
 
-For Android phone/tablet Compose, inspect the installed `androidx.compose.material3:material3` API and current release notes. Expressive APIs have moved over time between `@ExperimentalMaterial3ExpressiveApi` and stable status. Do not infer availability from a design mockup or from this document.
+On Android phone/tablet Compose, the stable `1.5.0` artifact includes Expressive APIs (see the [dated release snapshot](sources.md#android-compose)). Stability is per symbol: a stable theme API does not make every indicator or overlay stable. Verify the installed `androidx.compose.material3:material3` API and annotations rather than inferring availability from a mockup.
 
 Before using an expressive API:
 
@@ -34,6 +34,8 @@ Before using an expressive API:
 4. Check minimum SDK, platform, and Kotlin/Compose compatibility.
 5. Avoid changing stable projects to alpha dependencies without explicit agreement.
 6. Keep the implementation replaceable if the API is experimental.
+
+For shared UI, check [Compose Multiplatform](compose-multiplatform.md) separately; AndroidX version numbers do not establish JetBrains API availability.
 
 Wear OS uses `androidx.wear.compose:compose-material3`, not the phone/tablet Material 3 artifact. The round display, edge-hugging containers, rotary input, and Wear component set require a Wear-specific design.
 
@@ -47,8 +49,9 @@ Expressive work should remain token-based:
 - `ColorScheme`, including supported expressive or dynamic schemes;
 - `Typography` and flexible type treatment;
 - `Shapes` and `MaterialShapes` where supported;
-- `MotionScheme.standard()` for utility interactions;
-- `MotionScheme.expressive()` for prominent interactions.
+- `MotionScheme.standard()` or `MotionScheme.expressive()` based on the needs of that theme scope.
+
+In AndroidX Compose Material 3 `1.5.0`, a top-level `MaterialExpressiveTheme` without overrides uses `expressiveLightColorScheme()` and `MotionScheme.expressive()`, with regular `Shapes()` and `Typography()`. Pass your resolved light, dark, or dynamic `ColorScheme` explicitly when adopting it in an existing app. The motion scheme applies to the themed subtree, not just its primary actions; use a scoped override or a public component API where an interaction needs different motion.
 
 Do not manually copy internal component token values. Defaults and APIs change; public theme and component APIs are the compatibility boundary.
 

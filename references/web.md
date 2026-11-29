@@ -100,7 +100,7 @@ Do not copy Android dp breakpoints blindly into CSS. Use content, input, and lay
 ## Progressive Loading and Forms
 
 - Use skeletons only when the final structure is known and the wait is meaningful; otherwise use a small contextual progress indicator.
-- Keep already available content visible during refresh and mark the affected region as busy.
+- Keep already available content usable during refresh. Scope pending feedback to the affected region; use `aria-busy` only when deferring updates there is helpful. See [web loading and live status](implementation-web.md#loading-and-live-status).
 - Use determinate progress for uploads, imports, and other measurable work.
 - Respect `prefers-reduced-motion` by replacing shimmer with a static state.
 - Keep async errors actionable with retry, edit, cancel, or offline recovery; do not show a generic toast and discard form data.
@@ -142,11 +142,11 @@ Do not copy Android dp breakpoints blindly into CSS. Use content, input, and lay
 - Target WCAG 2.2 AA unless the product has a stricter requirement.
 - Maintain logical heading, landmark, and source order.
 - Associate labels, descriptions, errors, and required state with inputs.
-- Support keyboard operation and visible focus for every action.
+- Support keyboard operation and visible focus for every action. Tab in both directions past sticky headers, footers, and non-modal overlays: [WCAG 2.2 AA](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) requires that author-created content not entirely hide the focused component. Prefer full visibility; adjust the layout or the scroll container's `scroll-padding` where needed.
 - Name icon-only controls and hide redundant decorative icons from assistive technology.
 - Ensure text and meaningful non-text contrast across themes and states.
 - Do not rely on color or motion alone.
-- Preserve usability at 200% browser zoom and increased text size.
+- Allow text to resize to 200% without loss of content or functionality. Separately check WCAG reflow at a 320 CSS-pixel-wide viewport for vertically scrolling content, allowing two-dimensional scrolling only where the content requires it (such as some data tables).
 - Give touch users comfortable targets and spacing even when the pointer layout is dense.
 - Announce asynchronous status appropriately without stealing focus.
 
@@ -159,7 +159,7 @@ For the changed UI:
 - inspect keyboard-only operation and focus restoration;
 - inspect light/dark/high-contrast behavior supported by the product;
 - inspect long content, localization, validation errors, loading, empty, and offline states;
-- inspect 200% zoom and reduced motion;
+- inspect text resize, reflow and reduced motion;
 - inspect touch-sized controls at a mobile viewport;
 - check browser console errors and custom-element registration/import failures;
 - use an automated accessibility scan as a supplement, not a replacement for keyboard and screen-reader reasoning.

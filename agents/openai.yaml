@@ -1,4 +1,7 @@
+---
 interface:
   display_name: "Material Design 3"
-  short_description: "Design Android and web UIs with Material 3"
-  default_prompt: "Use $material-design-3 to design or review this interface with platform-appropriate Material 3 guidance"
+  short_description: "Design and review Material 3 and Expressive UI"
+  default_prompt: >-
+    Use $material-design-3 to design or review this UI. Verify target APIs,
+    component defaults, accessibility, and loading, empty, and error states.

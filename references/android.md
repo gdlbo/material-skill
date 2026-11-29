@@ -6,15 +6,15 @@ Use this reference for Android phone, tablet, foldable, desktop-windowed, widget
 
 ### Phone and tablet
 
-Jetpack Compose Material 3 is the primary implementation for new Android UI. Use the public `androidx.compose.material3` components and theme APIs already supported by the project.
+Jetpack Compose Material 3 is the primary implementation for new Android UI. Use the public `androidx.compose.material3` components and theme APIs already supported by the project. Compose Material 2 (`androidx.compose.material:material`) is deprecated; follow the [official migration guide](https://developer.android.com/develop/ui/compose/designsystems/material2-material3) when migration is in scope, not as part of an incidental UI fix.
 
 Views-based Material Components for Android remains valid for existing View screens, but it is in maintenance mode. Do not migrate a working View flow to Compose inside a small visual fix. Do not begin a new feature in Views merely to match a legacy screen unless project constraints require it.
 
 ### Other Android surfaces
 
 - Wear OS: use `androidx.wear.compose:compose-material3` and Wear-specific guidance. Phone Material components are not substitutes for round-screen, rotary, or edge-hugging Wear components.
-- App widgets: use `androidx.glance:glance-material3` where Glance is the established widget stack. Widget capabilities are narrower than in-app Compose.
-- Compose Multiplatform: inspect the project's supported Material 3 implementation and target capabilities. Do not assume every Android-only API exists on other targets.
+- App widgets: use `androidx.glance:glance-material3` where Glance is the established widget stack. Widget capabilities are narrower than in-app Compose. On Android 17, apps targeting API 37 or higher can have bitmap-heavy `RemoteViews` updates rejected; [verify image use across size variants](https://developer.android.com/about/versions/17/behavior-changes-17#memory-limit-widget) for affected widgets.
+- Shared Compose UI: see [Compose Multiplatform](compose-multiplatform.md) for source sets, dependency mappings, and target checks.
 
 ## Library Map
 
@@ -45,6 +45,10 @@ Before editing Gradle:
 4. If the design requires an alpha/experimental API, isolate it and disclose the stability cost.
 5. Do not mix individually pinned Compose artifacts against a BOM without understanding the project's convention.
 6. Do not add a library for a component that the existing Material artifact already provides.
+
+For an approved upgrade, update the existing catalog or BOM declaration rather than adding a second versioning path. With `platform("androidx.compose:compose-bom:<verified-version>")`, keep BOM-managed `androidx.compose.material3:material3` versionless unless the project deliberately overrides it. The BOM aligns versions; it does not add libraries or upgrade Kotlin, AGP, or SDK.
+
+Check the resolved graph (for example, run `dependencyInsight` for `androidx.compose.material3` on the app's affected `debugRuntimeClasspath`), AAR metadata, and the officially supported AGP for the required SDK. A `compileSdk` increase does not itself change `targetSdk` or opt the app into target-specific runtime behavior. See the [dated release snapshot](sources.md#android-compose). Read release notes for behavior and source-breaking changes (such as `Slider`/`RangeSlider` overload changes in `1.5.0`), compile affected variants, then exercise themes, focus, overlay dismissal, scrolling, and async states. Keep the version change reversible and separate from unrelated styling.
 
 ## Theme Architecture
 
@@ -104,11 +108,13 @@ Treat this as a pattern, not a demand to rename an existing theme.
 - Use `CircularProgressIndicator` or `LinearProgressIndicator` for focused work; use determinate progress when the operation exposes a real fraction.
 - Keep stale content visible during refresh when it remains trustworthy, with a local pending indicator.
 - Use `SnackbarHost`, inline error content, or a retry action according to the scope and recoverability of the failure.
-- Use `TextField`/`OutlinedTextField` semantics, `KeyboardOptions`, `KeyboardActions`, `imePadding`, and bring-into-view behavior instead of hand-built text boxes.
-- Keep field values in a state holder or `rememberSaveable` as appropriate; do not lose them on recomposition or configuration change.
-- Expose error, supporting text, enabled/disabled, and required semantics through the field API.
+- Prefer `TextField`/`OutlinedTextField` semantics, `KeyboardOptions`, the overload's keyboard-action API, `imePadding`, and bring-into-view behavior over hand-built text boxes.
+- Preserve non-sensitive drafts in the state holder or saved state as appropriate. Keep passwords and secrets out of `rememberSaveable` and persistent drafts.
+- Use the field API for error, supporting text, and enabled state. Communicate required fields in a localized accessible label or instruction and enforce them in form validation; Compose Material 3 fields have no `required` parameter.
 - Keep submit pending state idempotent and prevent duplicate events at the event/state boundary.
 - Use `AnimatedVisibility` or size animation only when it preserves reading order and does not cause the focused field or primary action to jump unexpectedly.
+
+See [Compose implementation recipes](implementation-compose.md) for dropdown anchors, sheets, dialogs, indicators, and state-based text fields, and [loading patterns](components-and-loaders.md) for choosing feedback.
 
 ## Insets and Edge to Edge
 

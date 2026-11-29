@@ -240,13 +240,13 @@ Do not use a modal merely to display decorative success copy. Do not use a snack
 
 ## Progressive Loading and Async States
 
-Loading is part of the information architecture. Design the transition from no data to useful data, not only the final success screen.
+Loading is part of the information architecture. Design the transition from no data to useful data, not only the final success screen. See [loading and screen states](components-and-loaders.md) for indicator selection and a test matrix.
 
 ### Choose the right pattern
 
 | Situation | Prefer | Avoid |
 | --- | --- | --- |
-| Whole screen has no stable structure yet | Small, purposeful loading indicator or structural skeleton | Giant branded spinner with no context |
+| Final layout is unknown | Scoped indeterminate indicator with meaningful status | Invented skeleton geometry or a giant branded spinner |
 | Layout is known but content arrives independently | Skeletons matching final text/image geometry | Random gray bars that shift content later |
 | One region refreshes while the rest remains usable | Inline progress/state layer near that region | Blocking the whole page |
 | Long determinate work | Progress indicator with value, status, and cancel/retry where possible | Indeterminate spinner pretending to show progress |
@@ -308,8 +308,7 @@ Forms are task flows, not collections of decorated inputs.
 - Mark required and optional fields consistently. Do not make users infer required state from color or an asterisk with no explanation.
 - Keep supporting text and error text associated with the field in the accessibility tree.
 - Use input masks only when they reduce errors and do not prevent paste, selection, or international formats.
-- Preserve user input on validation failure, rotation, resize, process recreation, and recoverable network errors.
-- Do not clear a password, long form, or uploaded file merely because one field failed.
+- Keep valid in-progress input on recoverable errors or layout changes. Restore non-sensitive drafts where the product allows it; do not serialize passwords or secrets into saved state, logs, or persistent drafts. Handle files through the platform's permission model.
 
 ### Validation timing
 
