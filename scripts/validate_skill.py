@@ -37,6 +37,14 @@ for p in sorted((ROOT / "references/components").glob("*.md")):
             errors.append(f"{p.relative_to(ROOT)}: missing section {s!r}")
 
 snap = (ROOT / "references/version-snapshot.md").read_text()
+# Every dependency line the skill names must carry a fresh version row.
+for line in ["Compose BOM", "Compose Material 3", "Compose Material3 Adaptive",
+             "Wear Compose Material3", "Glance", "Material Components for Android",
+             "Kotlin", "Android Gradle Plugin", "Compose Multiplatform",
+             "@material/web", "Angular Material", "MUI", "Vuetify",
+             "Slint", "material-slint"]:
+    if f"| {line}" not in snap:
+        errors.append(f"version-snapshot.md: missing dependency row for {line!r}")
 m = re.search(r"\[SNAPSHOT: (\d{4}-\d{2}-\d{2})\]", snap)
 if not m:
     errors.append("version-snapshot.md: missing [SNAPSHOT: date] tag")

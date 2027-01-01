@@ -1,6 +1,6 @@
 # Web frameworks
 
-One job: picking the Material implementation per framework.
+One job: picking the Material implementation per framework. Current versions: [version snapshot](version-snapshot.md).
 
 | Stack | Default Material option | Notes |
 |---|---|---|

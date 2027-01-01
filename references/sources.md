@@ -7,9 +7,12 @@ One job: where facts come from. Version facts themselves live in [version snapsh
 - Material blog / Expressive updates: https://material.io/blog
 
 ## Android
+- Compose BOM (latest stable + mapping): https://developer.android.com/develop/ui/compose/bom
 - Compose Material 3 release notes and API reference: https://developer.android.com/jetpack/androidx/releases/compose-material3
-- AndroidX versions (stable/all channels): https://developer.android.com/jetpack/androidx/versions/stable-channel
-- Material Components for Android (Views): https://github.com/material-components/material-components-android
+- AndroidX versions (Material3 Adaptive, Wear Compose, Glance, stable/all channels): https://developer.android.com/jetpack/androidx/versions
+- Material Components for Android (Views), maintenance status in its README: https://github.com/material-components/material-components-android
+- Kotlin releases: https://kotlinlang.org/docs/releases.html
+- Android Gradle Plugin: https://developer.android.com/build/releases/about-agp
 
 ## Compose Multiplatform
 - JetBrains releases and component mappings: https://github.com/JetBrains/compose-multiplatform/releases
@@ -17,7 +20,9 @@ One job: where facts come from. Version facts themselves live in [version snapsh
 
 ## Web
 - Material Web (@material/web), maintenance-mode status in its README: https://github.com/material-components/material-web
-- Angular Material: https://material.angular.io
+- Angular Material releases: https://github.com/angular/components/releases
+- MUI releases: https://github.com/mui/material-ui/releases
+- Vuetify (npm, latest + peers): https://www.npmjs.com/package/vuetify
 
 ## Slint
 - Official Slint documentation: https://docs.slint.dev
