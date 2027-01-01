@@ -1,17 +1,42 @@
-# Material 3 Component Decisions
+# Component decisions
 
-Choose the component by interaction, not silhouette. Start with the linked Material specification for anatomy, variants, and platform availability. Keep default sizes, shapes, colors, and state layers unless a product requirement justifies a change.
+Choose the component by interaction, not silhouette. Then read exactly that component's file — variants, anatomy, states, token roles, accessibility, and platform mapping (Compose / Web / Slint) live there.
 
-| User intent | Use | Avoid / check |
-| --- | --- | --- |
-| Perform a command | [Button](https://m3.material.io/components/buttons/overview); use filled for main completion and lower emphasis for alternatives. A [split button](https://m3.material.io/components/split-button/overview) separates a default command from related variants. | Do not use a chip as a primary submit, or a split control when there is no meaningful default. Give icon-only actions accessible names. |
-| Reach a frequent screen action | [FAB](https://m3.material.io/components/floating-action-button/overview) when stable screen-level priority warrants it. | Do not duplicate a primary action with a FAB purely for styling or cover scrolling content/IME with it. |
-| Choose a peer destination or view | [Navigation bar](https://m3.material.io/components/navigation-bar/overview) or [rail](https://m3.material.io/components/navigation-rail/overview) for top-level destinations; [tabs](https://m3.material.io/components/tabs/overview) for peer views within one destination. | Do not put a destructive action in navigation. Keep selected destination and back stack stable when layout changes. |
-| Scan uniform items or browse discrete subjects | [List](https://m3.material.io/components/lists/overview) for comparable rows; [card](https://m3.material.io/components/cards/overview) when one subject needs a distinct boundary or content layout. | Avoid nested cards and decorative strokes in every row. Do not stack multiple competing click targets on one ambiguous surface. |
-| Set one value in a form | Read-only [exposed dropdown](https://m3.material.io/components/menus/overview) or radio group for few visible options. Use an editable combobox for searchable suggestions; distinguish text typed from a committed value. | Do not repurpose an actions menu as a form field, hide the label, or open a popup the user cannot dismiss with Back/Escape. |
-| Reveal actions tied to a control or row | Anchored [menu](https://m3.material.io/components/menus/overview). Use short, visible command names; return focus to the anchor when appropriate. | Do not duplicate the trigger's primary action without need; don't use a dialog for quick non-blocking commands. |
-| Confirm a brief blocking decision | [Basic dialog](https://m3.material.io/components/dialogs/overview), with consequence-specific title/action and a clear cancel path. Keep the dialog open if a must-succeed operation fails and show the error there. | Not for long multi-step forms; don't use generic “OK” to confirm destruction. Disable confirm only when the reason is clear (e.g. missing required choice or pending submission). |
-| Open a contextual task or additional choices | [Modal bottom sheet](https://m3.material.io/components/bottom-sheets/overview) when the background must be inert; standard sheet only if background interaction is intentional. Consider an anchored menu or dialog on wide layouts when it suits the task better. | Do not trap an essential action below the IME, make a drag handle the only way out, or put a complex multi-step workflow in a stacked sheet. |
-| Provide transient, non-blocking feedback | [Snackbar](https://m3.material.io/components/snackbar/overview) for brief status or undo; use persistent inline messaging for errors or actions the user must not miss. | Do not place the only recovery path in a timeout or queue identical messages. |
+| Component | Read |
+|---|---|
+| badge | [components/badge.md](components/badge.md) |
+| bottom app bar | [components/bottom-app-bar.md](components/bottom-app-bar.md) |
+| bottom sheets | [components/bottom-sheets.md](components/bottom-sheets.md) |
+| button groups | [components/button-groups.md](components/button-groups.md) |
+| buttons | [components/buttons.md](components/buttons.md) |
+| cards | [components/cards.md](components/cards.md) |
+| carousel | [components/carousel.md](components/carousel.md) |
+| checkbox | [components/checkbox.md](components/checkbox.md) |
+| chips | [components/chips.md](components/chips.md) |
+| date pickers | [components/date-pickers.md](components/date-pickers.md) |
+| dialogs | [components/dialogs.md](components/dialogs.md) |
+| divider | [components/divider.md](components/divider.md) |
+| fab | [components/fab.md](components/fab.md) |
+| icon buttons | [components/icon-buttons.md](components/icon-buttons.md) |
+| lists | [components/lists.md](components/lists.md) |
+| loading and progress | [components/loading-and-progress.md](components/loading-and-progress.md) |
+| menus | [components/menus.md](components/menus.md) |
+| navigation bar | [components/navigation-bar.md](components/navigation-bar.md) |
+| navigation drawer | [components/navigation-drawer.md](components/navigation-drawer.md) |
+| navigation rail | [components/navigation-rail.md](components/navigation-rail.md) |
+| radio buttons | [components/radio-buttons.md](components/radio-buttons.md) |
+| search | [components/search.md](components/search.md) |
+| segmented buttons | [components/segmented-buttons.md](components/segmented-buttons.md) |
+| side sheets | [components/side-sheets.md](components/side-sheets.md) |
+| sliders | [components/sliders.md](components/sliders.md) |
+| snackbar | [components/snackbar.md](components/snackbar.md) |
+| split button | [components/split-button.md](components/split-button.md) |
+| switch | [components/switch.md](components/switch.md) |
+| tabs | [components/tabs.md](components/tabs.md) |
+| text fields | [components/text-fields.md](components/text-fields.md) |
+| time pickers | [components/time-pickers.md](components/time-pickers.md) |
+| toolbar | [components/toolbar.md](components/toolbar.md) |
+| tooltips | [components/tooltips.md](components/tooltips.md) |
+| top app bar | [components/top-app-bar.md](components/top-app-bar.md) |
 
-For form fields, retain persistent labels, supporting text and discoverable errors. Use a switch for an immediately applied binary setting, checkboxes for independent choices, and radio buttons for mutually exclusive choices. For async behavior see [loading and screen states](components-and-loaders.md); for wiring see [Compose](implementation-compose.md) and [web](implementation-web.md).
+Disambiguation: menu = anchored commands; exposed dropdown/select = field value; dialog = short blocking decision; sheet = contextual task; full screen = complex flow. Switch = immediate setting; checkbox = submit-applied choice; radio = one of few; segmented = one/few of 2–5 short options. Tabs = views of one context; navigation bar/rail/drawer = app destinations.
