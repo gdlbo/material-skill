@@ -1,15 +1,14 @@
-# Material UI Anti-Patterns
+# Anti-patterns
 
-Use this as a review pass after the workflow works. Identify the concrete problem (hierarchy, semantics, accessibility, feedback, or adaptation) before proposing a visual change.
+Final review pass. Each item is a defect unless a stated product reason overrides it.
 
-| Avoid | Do instead |
-| --- | --- |
-| A settings page with every row nested in a rounded outlined card | Align the rows in a single surface; use a section title, spacing, or one divider for grouping. Keep an outlined control's own functional boundary. |
-| One giant radius and shadow everywhere | Use the component's shape family and defaults; assign tonal and shadow depth separately. See [style tokens](style-tokens.md). |
-| An Expressive accent or morph on every interaction | Spend expression on a meaningful moment such as the primary action or feedback; compare the same flow with reduced motion. |
-| Floating-label simulators that lose the accessible field name or turn red without an error description | Use a real field with a persistent label and supporting text tied to the input. |
-| An icon-only filter trigger that opens an unlabeled, drag-only sheet | Name the trigger and sheet; expose close, useful focus behavior and an accessible selection model. See [component decisions](component-specs.md). |
-| Opening a dialog for a routine refresh, or replacing loaded content with a full-page spinner | Keep usable content and show scoped feedback; put retry where the failure occurred. See [loading states](components-and-loaders.md). |
-| Progress bars that advance on a timer because the operation has no measured progress | Show indeterminate feedback with meaningful status and recovery; move to determinate only when units are real. |
-| A phone layout stretched wide, or a navigation bar and rail competing for the same destinations | Adapt the navigation presentation while preserving the current destination and hierarchy; test resizing with real state. |
-| Claiming compliance from a screenshot or a successful compile | Exercise focused/selected/disabled/loading, error and recovery states, keyboard or TalkBack, long labels, relevant sizes, and reduced motion. Report observed versus unverified behavior. |
+- Nested cards, cards for every list row, container + outline + shadow + fill on one boundary. See [shape and containment](shape-and-containment.md).
+- Every action filled/primary; primary action indistinguishable from secondary.
+- Hardcoded colors, sizes, or copied component defaults instead of theme roles/tokens.
+- Placeholder as label; error shown only by red color; input cleared on error.
+- Spinner for known-duration work; fake progress; content hidden during refresh; empty/error states undesigned.
+- Menu for destinations, tabs for app navigation, dialog for long tasks, snackbar for blocking errors, tooltip for essential text.
+- Bottom app bar + navigation bar together; destinations changing per screen; FAB for minor actions.
+- Glass/glow/blur/gradient decoration presented as Material; expressive devices on every element.
+- Hover-only actions with no touch/keyboard equivalent; focus invisible; targets under 48dp on touch.
+- Version claims from memory; alpha APIs in production without isolation and fallback. See [version snapshot](version-snapshot.md).
