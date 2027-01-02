@@ -48,6 +48,6 @@ Older reference names (`design-foundations.md`, `android.md`, and similar) remai
 python3 scripts/validate_skill.py
 ```
 
-The validator checks internal links, orphan files, leaf sizes, required component sections, and snapshot freshness. `evals/` holds golden tasks with a scoring rubric for before/after comparisons.
+The validator checks internal links, orphan files, leaf sizes, required component sections, snapshot freshness, and the Codex UI metadata in `agents/openai.yaml`. `evals/` holds golden tasks with a scoring rubric for before/after comparisons.
 
 Legacy routers kept for existing links: [design foundations](references/design-foundations.md), [android](references/android.md), [adaptive and accessibility](references/adaptive-accessibility.md), [loading](references/components-and-loaders.md), [Compose implementation](references/implementation-compose.md), [web implementation](references/implementation-web.md).
