@@ -4,18 +4,33 @@ An agent skill for designing, implementing, and reviewing Material 3 and Materia
 
 ## Install
 
-Install from GitHub with the npm-distributed [Skills CLI](https://github.com/vercel-labs/skills):
+Install from GitHub with the [Skills CLI](https://github.com/vercel-labs/skills). Use whichever package runner you already have; all of them fetch the same `skills` package and take the same flags. The CLI requires Node.js 22.20 or later:
 
 ```shell
+# npm
 npx skills add gdlbo/material-skill
+# Bun
+bunx skills add gdlbo/material-skill
+# pnpm
+pnpm dlx skills add gdlbo/material-skill
+# Yarn 2+ (Berry; Yarn Classic has no dlx, use npx)
+yarn dlx skills add gdlbo/material-skill
 ```
 
-For a non-interactive, user-level Codex install and subsequent updates:
+The CLI asks which agents to install for and installs into the current project by default; add `--global` for a user-level install. For a non-interactive, user-level Codex install and subsequent updates (swap `npx` for `bunx`, `pnpm dlx`, or `yarn dlx` if you prefer):
 
 ```shell
 npx skills add gdlbo/material-skill --skill material-design-3 --agent codex --global --yes
 npx skills update material-design-3 --global --yes
 ```
+
+Without the CLI, clone the repository straight into your agent's skills directory and update it with `git pull` there:
+
+```shell
+git clone https://github.com/gdlbo/material-skill ~/.agents/skills/material-design-3
+```
+
+That path covers Codex and the other agents sharing `~/.agents/skills/`; use `.agents/skills/material-design-3` inside a project for a project-level install, or `~/.claude/skills/material-design-3` for Claude Code.
 
 The install from GitHub uses the published repository, not a local working tree. To preview which skill the CLI discovers in a local checkout, run `npx skills add . --list` from the repository root.
 
