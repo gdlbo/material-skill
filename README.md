@@ -2,6 +2,35 @@
 
 An agent skill for designing, implementing, and reviewing Material 3 and Material 3 Expressive UI on Android (Jetpack Compose, Views, Wear OS, Glance), Compose Multiplatform, the web, and Slint.
 
+## Install
+
+Install from GitHub with the npm-distributed [Skills CLI](https://github.com/vercel-labs/skills):
+
+```shell
+npx skills add gdlbo/material-skill
+```
+
+For a non-interactive, user-level Codex install and subsequent updates:
+
+```shell
+npx skills add gdlbo/material-skill --skill material-design-3 --agent codex --global --yes
+npx skills update material-design-3 --global --yes
+```
+
+The install from GitHub uses the published repository, not a local working tree. To preview which skill the CLI discovers in a local checkout, run `npx skills add . --list` from the repository root.
+
+## Use
+
+Describe the task, platform, constraints, and what to verify:
+
+```text
+Use $material-design-3 to implement filters in this Compose list. Reuse the existing theme and dependencies. Check the dropdown and sheet on compact and expanded windows, including focus, dismissal, refresh, and retry.
+```
+
+```text
+Use $material-design-3 to audit this web form. Check component roles, keyboard focus, zoom, and pending and error states. Report what you tested and what remains unverified.
+```
+
 ## How it is organized
 
 `SKILL.md` is the entry point and router: priority tags, a preflight gate, and direct links to every reference leaf. Each leaf owns one topic, so an agent reads only what the task needs:
@@ -19,6 +48,6 @@ Older reference names (`design-foundations.md`, `android.md`, and similar) remai
 python3 scripts/validate_skill.py
 ```
 
-The validator checks internal links, orphan files, leaf sizes, required component sections, and snapshot freshness. `evals/` holds golden tasks with a scoring rubric for before/after comparisons.
+The validator checks internal links, orphan files, leaf sizes, required component sections, snapshot freshness, and the Codex UI metadata in `agents/openai.yaml`. `evals/` holds golden tasks with a scoring rubric for before/after comparisons.
 
 Legacy routers kept for existing links: [design foundations](references/design-foundations.md), [android](references/android.md), [adaptive and accessibility](references/adaptive-accessibility.md), [loading](references/components-and-loaders.md), [Compose implementation](references/implementation-compose.md), [web implementation](references/implementation-web.md).

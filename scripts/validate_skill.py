@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the skill: links, orphans, leaf size, component sections, snapshot freshness."""
+"""Validate the skill: links, orphans, leaf size, component sections, snapshot, openai.yaml."""
 import pathlib, re, sys, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -54,8 +54,22 @@ else:
     if age > 30:
         errors.append(f"version-snapshot.md: snapshot is {age} days old (>30 TTL), refresh it")
 
+# Codex UI metadata: short_description is a 25-64 char picker blurb and
+# default_prompt must invoke the skill by its SKILL.md name.
+skill_name = re.search(r"^name:\s*(\S+)", (ROOT / "SKILL.md").read_text(), re.M)
+openai_yaml = (ROOT / "agents/openai.yaml").read_text()
+for field in ["display_name", "short_description", "default_prompt"]:
+    if not re.search(rf"^\s+{field}:\s*\"", openai_yaml, re.M):
+        errors.append(f"agents/openai.yaml: missing interface.{field}")
+short = re.search(r'^\s+short_description:\s*"([^"]*)"', openai_yaml, re.M)
+if short and not 25 <= len(short.group(1)) <= 64:
+    errors.append(f"agents/openai.yaml: short_description is {len(short.group(1))} chars, want 25-64")
+prompt = re.search(r'^\s+default_prompt:\s*"([^"]*)"', openai_yaml, re.M)
+if prompt and skill_name and f"${skill_name.group(1)}" not in prompt.group(1):
+    errors.append(f"agents/openai.yaml: default_prompt must mention ${skill_name.group(1)}")
+
 if errors:
     print("\n".join(errors))
     print(f"FAIL: {len(errors)} problem(s)")
     sys.exit(1)
-print(f"OK: {len(md_files)} markdown files, links/orphans/sizes/sections/snapshot clean")
+print(f"OK: {len(md_files)} markdown files, links/orphans/sizes/sections/snapshot/openai.yaml clean")
